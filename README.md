@@ -43,7 +43,7 @@ codex plugin list --marketplace codex-settings --available --json
 codex plugin add codex-settings@codex-settings
 ```
 
-安装完成后启动一个新的 Codex 会话，让 Codex 重新发现 Plugin 中的 Skills。未指定 `--ref` 时，Marketplace 使用仓库默认分支，因此首次安装会获取当时的最新版本。仓库中的 Plugin 版本为 `1.5.0`；发布时使用匹配的 Git 标签 `v1.5.0`。
+安装完成后启动一个新的 Codex 会话，让 Codex 重新发现 Plugin 中的 Skills。未指定 `--ref` 时，Marketplace 使用仓库默认分支，因此首次安装会获取当时的最新版本。仓库中的 Plugin 版本为 `1.5.3`；发布时使用匹配的 Git 标签 `v1.5.3`。
 
 仓库发布新版并更新 Plugin 版本后，刷新 Marketplace 快照并重新安装：
 
@@ -294,7 +294,7 @@ litellm --config ~/.codex/litellm_config.yaml
 | [handoff](skills/handoff/) | 把当前会话整理成下一位 Agent 可直接接手的交接文档 | 交接文件写入系统临时目录 |
 | [github-fix-issue](skills/github-fix-issue/) | 调查 GitHub Issue，或完成已授权的本地修复与验证 | 调查请求保持只读；默认不 push 或创建 PR |
 | [github-review-pr](skills/github-review-pr/) | 按变更风险调查并核验 GitHub PR 的具体缺陷 | 需要 `gh` CLI；不强制六路并行，默认不发布评论或批准 |
-| [nanobanana-skill](skills/nanobanana-skill/) | 使用 Gemini 图像模型生成或编辑图片；未点名厂商时的默认图像技能 | 需要 Python、`GEMINI_API_KEY` 和对应依赖 |
+| [nanobanana-skill](skills/nanobanana-skill/) | 默认用 Nano Banana 3 生成或编辑图片，支持透明 PNG、遮罩、分层 SVG 和最高 8K 超分；旧模型可用 `--model` 指定 | 未点名厂商时的默认图像技能；需要 Python、`GEMINI_API_KEY` 和对应依赖 |
 | [youtube-transcribe-skill](skills/youtube-transcribe-skill/) | 提取 YouTube 字幕或转录文本 | 需要 `yt-dlp`，或使用 Chrome DevTools MCP 作为备用方案 |
 
 显式调用示例：
@@ -335,7 +335,7 @@ export CODEX_HOME="$(pwd)"
 
 修改后按 [CONTRIBUTING.md 的验证说明](CONTRIBUTING.md#验证) 选择与改动对应的检查。
 
-发布新的 Plugin 内容时，更新 `.codex-plugin/plugin.json` 的语义化版本，并创建匹配的 `v<version>` Git 标签；当前 Plugin 版本为 `1.5.2`，发布时应使用 `v1.5.2`。本地反复安装同一版本时使用单一 `+codex.<cachebuster>` 后缀，避免命中旧缓存。
+发布新的 Plugin 内容时，更新 `.codex-plugin/plugin.json` 的语义化版本，并创建匹配的 `v<version>` Git 标签；当前 Plugin 版本为 `1.5.3`，发布时应使用 `v1.5.3`。本地反复安装同一版本时使用单一 `+codex.<cachebuster>` 后缀，避免命中旧缓存。
 
 ## 安全提醒
 

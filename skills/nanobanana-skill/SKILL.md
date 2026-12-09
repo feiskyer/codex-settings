@@ -5,23 +5,25 @@ description: Generate, edit, or composite images with Gemini/Nanobanana. Default
 
 # Nanobanana Image Skill
 
-Use the bundled `nanobanana.py` to generate or edit images with Gemini image models. The default path targets **Nano Banana 2.1** (`gemini-nano-banana-2.1`) with **thinking summaries** and **Google Search grounding** on, because those defaults are the main reason to use this skill instead of a generic image prompt.
+Use the bundled `nanobanana.py` to generate, edit, or upscale images with Gemini. Default to **Nano Banana 3** (`gemini-nano-banana-3`). Honor an explicit `--model`, including the previous default `gemini-nano-banana-2.1`, `gemini-3.1-flash-image`, `gemini-3-pro-image`, and `gemini-2.5-flash-image`. Do not silently fall back.
 
 ## Requirements
 
 1. `GEMINI_API_KEY` in `~/.nanobanana.env` (`GEMINI_API_KEY=sk-dummy`) or the shell environment.
-2. Python dependencies from `requirements.txt`.
+2. Install or update the dependencies from `requirements.txt` (the new image fields require `google-genai>=3.8.0`).
 3. The executable is `nanobanana.py` in this same skill directory. Resolve its absolute path once before running it.
 
 The CLI can print `--help` without credentials. It validates local input files before creating an API client and exits non-zero when the API returns no image.
 
 ## Defaults
 
-Model `gemini-nano-banana-2.1`, search grounding on, thinking summaries on at level `high`, resolution `1K`, and no aspect ratio unless the request implies a shape. Do not make the user choose a model, search mode, or thinking mode unless they asked for that level of control.
+For normal Nano Banana 3 requests, use `1K`, high thinking with summaries, and web grounding. Use `--thinking-level minimal` for speed, `medium` for a balance, and `--disable-google-search` for purely imaginative work. For visual accuracy of real landmarks or products, choose `--search-type image` or `both`. Use `--metadata-output` for the returned search queries and attributions when available.
 
 Leaving aspect ratio unspecified is usually better for edits, because Gemini can match the input image shape. For text-only generation, set one only when the user implies a format such as poster, square post, banner, phone wallpaper, or ultrawide hero.
 
-Worth overriding: `--model gemini-3-pro-image` for very detail-heavy or typography-sensitive work (slower); `--resolution 512px` for quick ideation (Nanobanana 2 models only), `2K`/`4K` for polished deliverables; `--thinking-level low` when latency beats refinement; search off when the user wants a purely imaginative result. Run `python3 /absolute/path/to/nanobanana.py --help` for the exact accepted values, including the full aspect-ratio and model lists.
+Use `2K` for native fine detail; `4K` and `8K` use upscaling. On Nano Banana 3, `--resolution WIDTHxHEIGHT` requests custom pixel dimensions; omit `--aspect-ratio` and `--size` in that case. The old `--size` presets still mean aspect ratio, not exact pixels. For a `512px` draft, select `gemini-3.1-flash-image`. Run `python3 /absolute/path/to/nanobanana.py --help` for options.
+
+For **transparent assets, masks, separate layers, editable SVG, direct upscaling, video references, or a multi-turn edit**, use the matching recipe in [Nano Banana 3 controls](references/nano-banana-3.md). For a brand brief, give the actual hex values, typeface name, and exact copy in the prompt; they are visual guidance, not font or color API parameters.
 
 ## Run it
 
@@ -33,7 +35,7 @@ python3 /absolute/path/to/nanobanana.py \
   --output /absolute/path/to/output/package.png
 ```
 
-Edit or composite — pass every reference with `--input`. Nanobanana 2 mixes multiple references well, so do not narrow a blend, lineup, storyboard, or consistency pass down to a single image:
+Edit or composite — pass the relevant references together with `--input` (up to 14 images):
 
 ```bash
 python3 /absolute/path/to/nanobanana.py \
